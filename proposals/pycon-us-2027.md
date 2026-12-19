@@ -33,8 +33,9 @@ The call page (https://us.pycon.org/2027/speaking/posters/) could not be opened 
 **A real-time talking AI avatar in pure Python with Streamlit-WebRTC**
 
 Alternatives:
-- *Talk to an AI face: real-time audio and video AI apps in pure Python*
-- *From webcam filter to talking avatar: real-time media apps with Streamlit-WebRTC*
+
+- _Talk to an AI face: real-time audio and video AI apps in pure Python_
+- _From webcam filter to talking avatar: real-time media apps with Streamlit-WebRTC_
 
 ### Category
 
@@ -84,8 +85,9 @@ Short version, about 400 characters:
 **Streamlit without a server: running a Python web framework inside the browser with Pyodide**
 
 Alternatives:
-- *Stlite: the Python server moved into the browser tab*
-- *Moving the Python server into the browser: Stlite, Streamlit on WebAssembly*
+
+- _Stlite: the Python server moved into the browser tab_
+- _Moving the Python server into the browser: Stlite, Streamlit on WebAssembly_
 
 ### Category
 
@@ -111,7 +113,7 @@ Short version, about 400 characters:
 
 **Planned layout (left to right):**
 
-1. **The move.** Two stacks, aligned side by side. On the left, standard Streamlit: app script, Streamlit server, CPython, HTTP + WebSocket, browser frontend. On the right, Stlite: the same app script and Streamlit server, Pyodide in a Web Worker in place of CPython, worker messages in place of the network, and the same browser frontend. Centre labels mark each layer as *same*, *replaced*, or *adapted*. This is the main figure and takes about half the sheet.
+1. **The move.** Two stacks, aligned side by side. On the left, standard Streamlit: app script, Streamlit server, CPython, HTTP + WebSocket, browser frontend. On the right, Stlite: the same app script and Streamlit server, Pyodide in a Web Worker in place of CPython, worker messages in place of the network, and the same browser frontend. Centre labels mark each layer as _same_, _replaced_, or _adapted_. This is the main figure and takes about half the sheet.
 2. **Consequences.** Each is attached to the layer that causes it: static hosting, offline operation, local file privacy, distributed compute, and instant live editing through the virtual file system and Streamlit's rerun-on-change.
 3. **Where Python runs: deployment targets.** Browser SPA (`@stlite/browser`, `@stlite/react`, Stlite Sharing with app source in the URL fragment). Desktop (`@stlite/desktop`, Electron). Edge, experimental (`@stlite/cloudflare` on Cloudflare Python Workers, where the normal frontend talks to an edge-hosted server over WebSocket).
 4. **When not to use it.** Native-extension packages need Pyodide builds. The initial download includes a Python runtime. Browser networking rules (CORS) apply. Source and data are delivered to the visitor, so the app can hold no secrets. Browser memory, threading, and API limits also apply.
