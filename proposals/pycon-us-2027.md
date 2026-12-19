@@ -19,62 +19,62 @@ The call page (https://us.pycon.org/2027/speaking/posters/) could not be opened 
 
 - **New sheet shape.** The earlier posters are A0/A1 **portrait**. PyCon US recommends 48 × 36 in **landscape**. The notes say the layout will be rebuilt for this sheet rather than scaled.
 - **New audience.** PyCon US visitors include many people who have never used Streamlit. The PyCon HK edition already opens by explaining Streamlit. Both proposals keep that opening.
-- **Streamlit-WebRTC:** the poster centres on one case study, the conversational avatar. The library explanation becomes the "how", not the whole poster.
+- **Streamlit-WebRTC:** the poster centres on one case study, a talking avatar built by streaming the ARTalk research model. The library explanation becomes the "how", not the whole poster.
 - **Stlite:** the poster centres on what it takes to run a server-shaped Python framework inside a browser, and when that is the right choice. A feature tour is not the focus.
 
 ---
 
-## Proposal 1: Streamlit-WebRTC × conversational avatar
+## Proposal 1: Streamlit-WebRTC × talking avatar
 
-> **Items to fill in.** I don't know the avatar system's details. Every `[[…]]` below marks something you need to supply or confirm, such as the components, the measured latency, or whether the system is public. Delete any claim that does not hold. Do not leave a placeholder in a submitted field.
+> **Sources and items to fill in.** This proposal uses only what the public `whitphx/ARTalk` fork documents in `docs/realtime.md`. That covers the streaming refactor of ARTalk, the causal smoother, the streaming renderer, the 4-second chunk floor, and the parity tests. The application repository is private, and nothing from it is used here. Each `[[…]]` is something only the author can supply: the conversational front end, the transport details, measured numbers, and what can be made public. Do not leave a placeholder in a submitted field.
 
 ### Title
 
-**A real-time talking AI avatar in pure Python with Streamlit-WebRTC**
+**Streaming a talking 3D avatar to the browser with Streamlit-WebRTC, in pure Python**
 
 Alternatives:
 
-- _Talk to an AI face: real-time audio and video AI apps in pure Python_
-- _From webcam filter to talking avatar: real-time media apps with Streamlit-WebRTC_
+- _From research checkpoint to live avatar: streaming a speech-driven face model over WebRTC in Python_
+- _Making a one-shot ML model stream: a talking avatar with Streamlit-WebRTC_
 
 ### Category
 
-Web Frameworks / Machine Learning & AI. Pick whichever the form offers that is closest.
+Machine Learning & AI / Web Frameworks. Pick whichever the form offers that is closest.
 
 ### Audience level
 
-Intermediate. Beginners can still follow the core idea, and the latency material is aimed at experienced developers.
+Intermediate.
 
 ### Description (public)
 
-> You speak to an avatar in the browser, and it listens, thinks, and answers out loud with a moving face, in real time. This poster shows how such a system is built in Python only. Streamlit turns a Python script into a web app. Streamlit-WebRTC carries microphone audio from the browser to Python callbacks over WebRTC. It carries the avatar's generated voice and video back the same way. Between them sits an ordinary Python pipeline: speech recognition, an LLM, speech synthesis, and face animation [[confirm components]]. Visitors will see the full media path, the small callback API it rests on, and the practical issues of conversational latency: streaming each stage, handling interruptions, and keeping lips in sync with audio. A short code panel also shows a 20-line live object-detection app built the same way. The point is that this pattern scales from a webcam demo to a conversational agent.
+> Research models are usually released as "give it a file, get a video back". This poster shows how one such model, ARTalk, a speech-driven 3D head-animation model from the University of Tokyo, was turned into an avatar that speaks to you live in the browser [[confirm: conversational front end, e.g. speech recognition + LLM + speech synthesis]], using only Python. Streamlit turns a Python script into a web app. Streamlit-WebRTC carries audio and video between the browser and Python callbacks. In between, the one-shot pipeline is split into streaming stages: chunked motion inference, a causal motion smoother, and per-frame rendering. Each stage is checked against the original output, and the video is kept in sync with the audio clock. Visitors will see the full media path, the callback API it rests on, and the latency budget, including the floor set by the model's 4-second chunks and what it would take to go lower.
 
 Short version, about 400 characters:
 
-> Speak to an avatar in the browser and it answers aloud with a moving face, in real time, built only in Python. This poster shows the media path: Streamlit-WebRTC carries browser audio to Python callbacks over WebRTC and streams generated voice and video back. Between them, a Python pipeline runs speech recognition, an LLM, speech synthesis, and face animation. The poster also covers how to keep a conversation feeling live.
+> How do you turn a research model that renders a video file into an avatar that talks back live in the browser? This poster streams ARTalk, a speech-driven 3D head model, over WebRTC in pure Python with Streamlit-WebRTC. It covers splitting a one-shot pipeline into streaming stages, verifying them against the original output, syncing video to audio, and where the latency goes.
 
 ### Notes for reviewers
 
-**What this poster is.** It is a case study of a real-time conversational avatar. Streamlit-WebRTC, an open-source Streamlit component, carries the system's video and audio. It is also a gateway to the library itself. Versions of the library poster appeared at PyCon Korea, PyCon Taiwan, and PyCon Hong Kong in 2026. This edition adds a substantial new application, and it is rebuilt for PyCon US's 48 × 36 in landscape sheet.
+**What this poster is.** It is a case study in taking a published research model to a live, interactive web app. The model is ARTalk (arXiv 2502.20323, University of Tokyo and RIKEN AIP), which generates lip sync, blinks, expressions and head pose from speech. Streamlit-WebRTC, an open-source Streamlit component, carries the audio and video. It is also a gateway to the library itself. Versions of the library poster appeared at PyCon Korea, PyCon Taiwan, and PyCon Hong Kong in 2026. This edition adds a substantial new application and is rebuilt for PyCon US's 48 × 36 in landscape sheet. The model is credited to its authors on the poster. The poster's own work is the streaming conversion and the application layer, not the model.
 
-**Why this is useful at PyCon.** Voice and video agents are a fast-growing kind of AI application. Most guides to building them assume a JavaScript frontend and a hosted media service. This poster shows a Python developer how to stay in Python: the browser side, the WebRTC transport, and the frame callbacks are all handled, so the work goes into the AI pipeline itself.
+**Why this is useful at PyCon.** Many Python developers hold a model that works offline and want it to respond live. This poster shows the concrete steps between those two states without leaving Python: the browser side, WebRTC transport and frame callbacks are handled by the library, so the work goes into making the model stream.
 
 **Planned layout (left to right):**
 
-1. **What you are looking at.** A screenshot of the avatar mid-conversation, with one sentence each for Streamlit ("a script becomes a web app") and Streamlit-WebRTC ("browser camera and microphone ↔ Python, in real time").
-2. **The media path.** The browser microphone feeds WebRTC, which feeds an audio callback in Python. That passes through [[ASR, e.g. …]], [[LLM]], [[TTS]], and [[face animation / lip-sync model]]. The output becomes a generated audio track plus video frames, which travel over WebRTC back to the browser. Each arrow is labelled with what travels on it and in which direction.
-3. **The callback API.** About 20 lines of real code show the input and output contract: what the callback receives, what it returns, and how a generated track is registered. A second, smaller panel shows the 20-line YOLO detection app, to make the point that the same pattern covers both. The code is runnable and taken from the repository.
-4. **Making it feel live.** These are the engineering lessons. Each gets one or two sentences and, where available, a measured number:
-   - [[streaming each stage so the avatar starts speaking before the full reply exists]]
-   - [[barge-in: detecting the user speaking and cancelling playback]]
-   - [[keeping generated audio and video frames in sync]]
-   - [[where the latency goes: measured end-to-end time per stage]]
-5. **Beyond the avatar.** A compact gallery of applications built by the community with the library: speech-to-text, StreamDiffusion, a voice ChatGPT interface, a guitar tuner, and video chat. These show the range of input-only, transform, and generate-only apps. Each item carries a credit and a QR code to its source.
-6. **Try it.** `pip install streamlit-webrtc` (or `uv add …`) and QR codes for the repository, documentation, and [[the avatar demo or write-up, if public]].
+1. **What you are looking at.** A screenshot of the avatar in the browser, with one sentence each for Streamlit ("a script becomes a web app") and Streamlit-WebRTC ("browser camera and microphone ↔ Python, in real time").
+2. **The media path.** Browser microphone → WebRTC → Python [[conversational front end: speech recognition, LLM, speech synthesis, or confirm a different structure]] → speech audio → ARTalk streaming stages → rendered video frames and audio → WebRTC → browser. Each arrow is labelled with what travels on it and in which direction.
+3. **From one-shot to streaming.** Three stages, each with one line on how it was made to stream and how it was verified:
+   - **Motion inference.** The chunked audio loop is refactored into a stateful feed/finish API. Its output is bit-exact with the one-shot path, and the released checkpoint is unchanged.
+   - **Motion smoothing.** A non-causal Savitzky–Golay filter is replaced by a delayed version that waits for 4 frames (160 ms at 25 fps). It stays bit-exact, chosen over a zero-latency filter that would not match the original output.
+   - **Rendering.** The renderer emits one frame at a time. It is checked by a tolerance-based parity test instead of exact equality, because float reduction order flips individual silhouette pixels.
+4. **The callback API.** About 20 lines of real code show how generated frames are handed to Streamlit-WebRTC and kept on the audio clock [[confirm the API used, e.g. a source track or player]]. A second, smaller panel shows the 20-line YOLO detection app, to make the point that the same library covers both.
+5. **Where the latency goes.** The released model decodes 4-second / 100-frame audio chunks, which sets a floor that streaming alone cannot remove. The panel shows the measured budget per stage [[measured numbers]], and what lowering the floor would take: retraining with smaller chunks or a causal model, or sending motion parameters to the browser and rendering there.
+6. **Beyond the avatar.** A compact gallery of applications built by the community with the library: speech-to-text, StreamDiffusion, a voice ChatGPT interface, a guitar tuner, and video chat. Each item carries a credit and a QR code to its source.
+7. **Try it.** `pip install streamlit-webrtc` (or `uv add …`) and QR codes for the library's repository and documentation, plus [[the avatar app or a recorded demo, only if public]].
 
-**State of the work.** The library is mature, released on PyPI, and used in many public projects. The avatar system is [[working / deployed at … / open source at … — fill in]]. A live demo [[can / cannot]] be run on a laptop at the poster, given conference Wi-Fi. If it can, a printed QR code leads to a recorded video as a fallback.
+**State of the work.** The library is mature, released on PyPI, and used in many public projects. The streaming ARTalk components are public, with parity tests. The application layer is [[working / in progress; public or not]]. Running a live demo at the poster needs a GPU [[confirm]], so the plan is [[a laptop with a GPU, or a recorded video behind a QR code]].
 
-**Presenter.** [[If the 2027 guidelines allow identifying information in notes: "I am the creator and maintainer of Streamlit-WebRTC and built the avatar system described here." Otherwise omit.]]
+**Presenter.** [[If the 2027 guidelines allow identifying information in notes: "I am the creator and maintainer of Streamlit-WebRTC and wrote the streaming conversion described here." Otherwise omit.]]
 
 ---
 
